@@ -14,8 +14,8 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "WebRTC",
-            url: "https://github.com/sendbird/sendbird-webrtc-ios/releases/download/1.11.0/WebRTC.xcframework.zip",
-            checksum: "e3e08f1539fdefa4b3b47cf73538650bed42e8e1f57fb7135cab7df5d0ac6b70"
+            url: "https://github.com/sendbird/sendbird-webrtc-ios/releases/download/1.12.0/WebRTC.xcframework.zip",
+            checksum: "8388b7ab582ceb4c39a8434b566385d97d06306ae25966a1fa446c3d15e203ce"
         )
     ]
 )
