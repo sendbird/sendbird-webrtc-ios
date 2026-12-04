@@ -1,5 +1,20 @@
 # Change Log
 
+### 1.12.0 (Dec 4, 2026)
+- Updated WebRTC from M137 to **M158** (Chrome stable, `branch-heads/8127`) to include the upstream security fixes
+  released since M137. Sendbird's additions, such as `RTCAudioSink` and `setAudioPlayout:`/`setAudioRecording:`
+  on `RTCPeerConnection`, are kept.
+- `RTCPeerConnectionFactory` no longer has a separate worker thread. The network thread also does the work of the
+  worker thread, so calls that wait for the worker thread, such as `setAudioPlayout:`, now wait for the network thread.
+- `RTCInitFieldTrialDictionary()` is deprecated upstream and may be removed in a later WebRTC version.
+  It still works in this release.
+- No Objective-C class is removed. `RTCDtlsFingerprint` is added. Some properties no longer have the `copy` attribute,
+  and `RTCDegradationPreferenceDisabled` is now an alias of `RTCDegradationPreferenceMaintainFramerateAndResolution`.
+- The framework's `Info.plist` now reports version 1.12.0. Releases 1.8.0 to 1.11.0 reported 1.7.0.
+- The release zip no longer contains macOS metadata files (`._*`), which caused
+  "umbrella header for module 'WebRTC' does not include header" warnings in app builds.
+- Built with Xcode 27.2 (iOS SDK 27.2). The minimum deployment target is still iOS 14.0.
+
 ### 1.11.0 (Nov 12, 2026)
 - Added `setAudioPlayout:` and `setAudioRecording:` to `RTCPeerConnection`, the iOS counterparts of
   Android's `PeerConnection.setAudioPlayout`/`setAudioRecording`. Enabling them while the audio device
